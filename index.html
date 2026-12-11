@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Carlos Pérez Martínez | Portafolio Artístico</title>
+    <meta name="description" content="Portafolio artístico de Juan Carlos Pérez Martínez. Creador de la Metapareidolia Pictórica, una técnica de abstraccionismo proyectivo que convierte el lienzo en un dispositivo de interacción neuro-visual.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --accent: #c9a063;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid #222;
+            z-index: 1000;
+            display: flex; justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        .navbar ul {
+            list-style: none; display: flex; gap: 1.5rem;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .navbar a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 1px; transition: color 0.3s ease;
+        }
+        .navbar a:hover { color: var(--accent); }
+
+        /* AUDIO */
+        .audio-controls {
+            display: flex; gap: 10px; justify-content: center;
+            margin-top: 1rem; margin-bottom: 2rem;
+        }
+        .btn-audio {
+            background: transparent; border: 1px solid var(--accent);
+            color: var(--accent); padding: 0.5rem 1rem;
+            border-radius: 50px; cursor: pointer;
+            font-family: var(--font-sans); font-size: 0.9rem;
+            display: flex; align-items: center; gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-audio:hover { background: var(--accent); color: var(--bg-color); }
+        .btn-audio.playing { background: var(--accent); color: var(--bg-color); }
+
+        /* HERO */
+        header {
+            min-height: 85vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; padding: 4rem 2rem;
+            border-bottom: 1px solid #222;
+        }
+        .hero-photo {
+            width: 220px; height: 220px; border-radius: 50%;
+            overflow: hidden; border: 3px solid var(--accent);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(201, 160, 99, 0.2);
+        }
+        .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 300; letter-spacing: 3px;
+            margin-bottom: 1rem; text-transform: uppercase;
+            line-height: 1.1;
+        }
+        header .role {
+            font-family: var(--font-sans);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: 300; color: var(--text-muted);
+            letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        header .tagline {
+            font-family: var(--font-serif);
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            font-style: italic; color: var(--accent);
+            margin-bottom: 2rem; max-width: 800px;
+        }
+        .top-actions {
+            display: flex; gap: 15px; flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 5rem 2rem; max-width: 1000px;
+            margin: 0 auto; scroll-margin-top: 80px;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 300; margin-bottom: 1rem;
+            text-align: center; color: var(--accent);
+        }
+        .fenix-text {
+            font-size: 1.1rem; color: var(--text-main);
+            margin-bottom: 1.5rem; text-align: justify;
+            line-height: 1.8;
+        }
+        .fenix-text strong { color: var(--accent); font-weight: 600; }
+        .fenix-data {
+            color: var(--text-muted); font-size: 0.95rem;
+            border-left: 2px solid var(--accent);
+            padding-left: 1.5rem; margin: 2rem 0;
+            font-style: italic; text-align: justify;
+        }
+
+        /* GALERÍA */
+        .collection-block {
+            margin-bottom: 4rem;
+        }
+        .collection-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem; color: var(--accent);
+            text-align: center; margin-bottom: 0.5rem;
+        }
+        .collection-desc {
+            text-align: center; color: var(--text-muted);
+            font-size: 0.95rem; margin-bottom: 2.5rem;
+            max-width: 700px; margin-left: auto; margin-right: auto;
+            font-style: italic;
+        }
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .art-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .art-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        .art-card img {
+            width: 100%; height: 260px;
+            object-fit: cover;
+            border-bottom: 1px solid #222;
+        }
+        .art-info {
+            padding: 1.5rem;
+        }
+        .art-info h4 {
+            font-family: var(--font-serif);
+            font-size: 1.15rem; color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .art-meta {
+            font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        /* TRAYECTORIA */
+        .hito-card {
+            background: linear-gradient(to right, #151515, #111);
+            border: 1px solid var(--accent);
+            border-left: 5px solid var(--accent);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        .hito-card .hito-year {
+            font-family: var(--font-serif);
+            font-size: 1rem; color: var(--text-muted);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .hito-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem; color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+        .hito-card p {
+            font-size: 0.98rem; line-height: 1.7;
+            text-align: justify;
+        }
+
+        .expo-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+        .expo-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #222;
+            display: flex; gap: 2rem;
+            align-items: baseline;
+        }
+        .expo-year {
+            font-family: var(--font-serif);
+            font-size: 1.3rem; color: var(--accent);
+            flex: 0 0 70px;
+        }
+        .expo-details h4 {
+            font-size: 1rem; font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .expo-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* FORMACIÓN + PRENSA */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .info-card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 2rem;
+            border-radius: 6px;
+        }
+        .info-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem; color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+        .info-card .sub {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* TALLERES */
+        .taller-item {
+            background: #111;
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            border-radius: 0 5px 5px 0;
+        }
+        .taller-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem; color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+        .taller-item p {
+            font-size: 0.9rem; color: var(--text-muted);
+        }
+
+        /* CONTACTO */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .contact-item {
+            background: #111;
+            border: 1px solid #222;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 6px;
+            transition: border-color 0.3s ease;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        .contact-item:hover { border-color: var(--accent); }
+        .contact-item .icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .contact-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .contact-item p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        /* BOTONES */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+            font-family: var(--font-sans);
+        }
+        .btn:hover { background: var(--accent); color: var(--bg-color); }
+        .btn-solid {
+            background: var(--accent);
+            color: var(--bg-color);
+            border: 1px solid var(--accent);
+        }
+        .btn-solid:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+        .btn-wa {
+            background: #25D366;
+            color: #fff;
+            border: 1px solid #25D366;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-wa:hover {
+            background: #128C7E;
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: #050505;
+        }
+        footer .quote {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .credits {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #444;
+            border-top: 1px solid #222;
+            padding-top: 1.5rem;
+        }
+        .credits strong { color: var(--accent); }
+
+        /* PORTADA PDF (oculta en web) */
+        .print-cover { display: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar { padding: 0.8rem; }
+            .navbar ul { gap: 0.9rem; }
+            .navbar a { font-size: 0.7rem; }
+            .two-col { grid-template-columns: 1fr; }
+            .expo-list li { flex-direction: column; gap: 0.3rem; }
+            .expo-year { flex: none; }
+            .hero-photo { width: 160px; height: 160px; }
+        }
+
+        /* IMPRESIÓN / PDF */
+        @media print {
+            body { background: #fff; color: #000; padding-top: 0; }
+            .navbar, header, .audio-controls, .top-actions, .btn, .btn-wa { display: none !important; }
+            section { padding: 1rem 0; border: none; background: #fff !important; max-width: 100%; }
+            .section-title, .tagline, .fenix-text strong, .expo-year, .hito-card h4, .art-info h4, .collection-title, .info-card h4, .taller-item h4, .contact-item h4 { color: #000 !important; }
+            .fenix-text, .fenix-data, .mod-card p, .expo-details p, .hito-card p, .art-meta, .info-card p, .taller-item p, .contact-item p { color: #333 !important; }
+            .hito-card, .art-card, .info-card, .taller-item, .contact-item { border: 1px solid #ccc; background: #fff; break-inside: avoid; }
+            .art-card img { height: 220px; }
+            .expo-list li { border-bottom: 1px solid #ccc; }
+            .credits { color: #000; border-top: 1px solid #000; }
+            footer .quote { color: #000 !important; }
+
+            /* PORTADA EXCLUSIVA DEL PDF */
+            .print-cover {
+                display: flex !important;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                text-align: center;
+                page-break-after: always;
+                padding: 2rem;
+            }
+            .print-cover .cover-photo {
+                width: 180px; height: 180px;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 4px solid #000;
+                margin-bottom: 2rem;
+            }
+            .print-cover .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+            .print-cover h1 {
+                font-family: var(--font-serif);
+                font-size: 2.5rem;
+                color: #000;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-bottom: 0.5rem;
+            }
+            .print-cover h2 {
+                font-family: var(--font-sans);
+                font-size: 0.95rem;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #555;
+                margin-bottom: 2rem;
+            }
+            .print-cover .tagline {
+                font-family: var(--font-serif);
+                font-size: 1.3rem;
+                font-style: italic;
+                color: #222;
+                margin-bottom: 2.5rem;
+                max-width: 500px;
+            }
+            .print-cover .qr-block {
+                background: #fff;
+                border: 3px solid #000;
+                padding: 15px;
+                margin-bottom: 1.5rem;
+            }
+            .print-cover .qr-block img {
+                width: 200px;
+                height: 200px;
+                display: block;
+            }
+            .print-cover .qr-text {
+                font-size: 0.9rem;
+                color: #333;
+                max-width: 400px;
+                line-height: 1.5;
+            }
+            .print-cover .qr-text strong {
+                color: #000;
+                font-size: 1rem;
+                display: block;
+                margin-bottom: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTADA EXCLUSIVA PARA PDF -->
+    <div class="print-cover">
+        <div class="cover-photo">
+            <img src="https://raw.githubusercontent.com/celides/dossier_vivo_juan_carlos/main/foto%20-%20juan%20-%20carlos.jpg" alt="Juan Carlos Pérez Martínez">
+        </div>
+        <h1>Juan Carlos Pérez Martínez</h1>
+        <h2>Artista Visual · Metapareidolia Pictórica</h2>
+        <p class="tagline">La metáfora errónea del inconsciente</p>
+        <div class="qr-block">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://portafolio-juan-carlos.vercel.app" alt="QR Portafolio">
+        </div>
+        <p class="qr-text">
+            <strong>Escanea este código</strong>
+            para acceder al portafolio interactivo completo, con audios, fichas técnicas y galería de obra.
+        </p>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#statement">Statement</a></li>
+            <li><a href="#tecnica">La Técnica</a></li>
+            <li><a href="#obra">Obra</a></li>
+            <li><a href="#trayectoria">Trayectoria</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a href="#talleres">Talleres</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+        <div class="hero-photo">
+            <img src="https://raw.githubusercontent.com/celides/dossier_vivo_juan_carlos/main/foto%20-%20juan%20-%20carlos.jpg" alt="Juan Carlos Pérez Martínez" onerror="this.src='https://i.postimg.cc/J4ySVWkS/Screenshot-20260523-151443-Gallery.jpg';">
+        </div>
+        <h1>Juan Carlos Pérez Martínez</h1>
+        <p class="role">Artista Visual · Lic. en Artes Visuales</p>
+        <p class="tagline">La metáfora errónea del inconsciente</p>
+        <div class="top-actions">
+            <button class="btn btn-solid" onclick="window.print()">📄 Descargar PDF</button>
+            <a href="https://metapareidolia-web.vercel.app/" target="_blank" class="btn">Ver Galería Completa</a>
+        </div>
+    </header>
+
+    <!-- STATEMENT -->
+    <section id="statement">
+        <h2 class="section-title" id="title-statement">Statement</h2>
+        <div class="audio-controls">
+            <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-statement', 'title-statement', this)">🎤 Escuchar esta sección</button>
+        </div>
+        <div id="sec-statement">
+            <p class="fenix-text">
+                <strong>La escena:</strong> Durante años me dijeron que el arte y la técnica eran mundos opuestos. Yo descubrí que ambos son lenguajes de creación: uno construye sistemas, el otro los descompone para encontrar la verdad que se esconde en el caos. La Metapareidolia Pictórica es el punto exacto donde la precisión se encuentra con la intuición pura.
+            </p>
+            <div class="fenix-data">
+                <strong>El dato:</strong> No pinto para decorar paredes. Pinto para construir un dispositivo que obligue a quien lo mira a enfrentarse a su propio inconsciente. El arte, como cualquier sistema, solo funciona si hay alguien al otro lado dispuesto a interactuar.
+            </div>
+            <p class="fenix-text">
+                <strong>La puerta abierta:</strong> Mi obra no pide admiración; pide presencia. Porque en el fondo, el arte no es lo que está en el lienzo, sino lo que despierta en quien se atreve a mirarlo.
+            </p>
+        </div>
+    </section>
+
+    <!-- LA TÉCNICA -->
+    <section id="tecnica" style="background-color: #0c0c0c; max-width: 100%;">
+        <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" id="title-tecnica">La Técnica</h2>
+            <div class="audio-controls">
+                <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-tecnica', 'title-tecnica', this)">🎤 Escuchar esta sección</button>
+            </div>
+            <div id="sec-tecnica">
+                <p class="fenix-text">
+                    <strong>La escena:</strong> Estás frente a un lienzo. No hay paisajes, no hay rostros. Solo capas de pintura, manchas orgánicas y barridos que parecen no tener orden. De pronto, en el caos, aparece una forma. Un ojo. Una silueta que te observa. No está ahí, pero tu mente acaba de crearla.
+                </p>
+                <div class="fenix-data">
+                    <strong>El dato:</strong> La Metapareidolia Pictórica es abstraccionismo proyectivo. Un dispositivo de interacción neuro-visual que utiliza el "caos controlado" —capas superpuestas, manchas orgánicas, goteos, arrastres y sustracción— como un disparador perceptivo. No es una pintura para ser admirada; es una superficie que activa la pareidolia y transforma al espectador en testigo de su propio inconsciente.
+                </div>
+                <p class="fenix-text">
+                    <strong>La puerta abierta:</strong> Esta técnica no pide al público que entienda la pintura. Le ofrece una condición: detenerse, mirar y descubrir que dentro del caos hay una imagen esperándolo. Porque no es la obra la que te mira: es tu inconsciente el que aparece.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBRA -->
+    <section id="obra">
+        <h2 class="section-title" id="title-obra">Obra</h2>
+        <div class="audio-controls">
+            <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-obra', 'title-obra', this)">🎤 Escuchar esta sección</button>
+        </div>
+        <div id="sec-obra">
+
+            <!-- COLECCIÓN 1: La Metáfora Errónea -->
+            <div class="collection-block">
+                <h3 class="collection-title">La Metáfora Errónea del Inconsciente</h3>
+                <p class="collection-desc">La colección manifiesto donde las formas reconocibles han sido deliberadamente borradas. Aquí, el inconsciente se expone sin excusas ante su propio abismo.</p>
+                <div class="art-grid">
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/IGjsgRg.jpeg" alt="Materia Oscura del Oráculo Onírico">
+                        <div class="art-info">
+                            <h4>Materia Oscura del Oráculo Onírico</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/Y1mGq1V.jpeg" alt="Cartografía Áurica de la Huella Sublimada">
+                        <div class="art-info">
+                            <h4>Cartografía Áurica de la Huella Sublimada</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/c8JDZzm.jpeg" alt="Cripta de la Memoria Fractal">
+                        <div class="art-info">
+                            <h4>Cripta de la Memoria Fractal</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/elGInqm.jpeg" alt="Núcleo Sombrío de la Metamorfosis Áureo-Blanca">
+                        <div class="art-info">
+                            <h4>Núcleo Sombrío de la Metamorfosis Áureo-Blanca</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/qZ90DAc.jpeg" alt="Sismo Cromático de la Verdad Sumergida">
+                        <div class="art-info">
+                            <h4>Sismo Cromático de la Verdad Sumergida</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/hWLC8aq.jpeg" alt="Destilación del Caos en la Materia Primordial">
+                        <div class="art-info">
+                            <h4>Destilación del Caos en la Materia Primordial</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2023</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLECCIÓN 2: Ángeles del Inconsciente -->
+            <div class="collection-block">
+                <h3 class="collection-title">Ángeles del Inconsciente</h3>
+                <p class="collection-desc">Serie donde las figuras angélicas emergen como imágenes-resonancia del inconsciente del espectador. Una metáfora de lo invisible: aquello que no vemos pero sabemos que está ahí.</p>
+                <div class="art-grid">
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/oZclmHy.jpeg" alt="El ángel caído">
+                        <div class="art-info">
+                            <h4>El Ángel Caído</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2016</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/p8yJNKB.jpeg" alt="El ángel del bosque">
+                        <div class="art-info">
+                            <h4>El Ángel del Bosque</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2016</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                    <div class="art-card">
+                        <img src="https://i.imgur.com/49SRNmb.jpeg" alt="Ángel del agua">
+                        <div class="art-info">
+                            <h4>Ángel del Agua</h4>
+                            <p class="art-meta">Técnica mixta sobre lienzo · 2016</p>
+                            <p class="art-meta">Dimensiones: por confirmar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRAYECTORIA -->
+    <section id="trayectoria" style="background-color: #0c0c0c; max-width: 100%;">
+        <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" id="title-trayectoria">Trayectoria Expositiva</h2>
+            <div class="audio-controls">
+                <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-trayectoria', 'title-trayectoria', this)">🎤 Escuchar esta sección</button>
+            </div>
+            <div id="sec-trayectoria">
+
+                <div class="hito-card">
+                    <div class="hito-year">2016 · Hito Histórico</div>
+                    <h4>Museo Espacio (MECA) — Inauguración con Jannis Kounellis</h4>
+                    <p>Inauguración del recinto cultural más importante de Aguascalientes. En paralelo a la exposición internacional <em>"Relámpagos sobre México"</em> del maestro del Arte Povera, Jannis Kounellis (quien ocupó más de 6,000 m²), presenté mi exposición individual <strong>"Ángeles del Inconsciente" (Caja de Inmersión)</strong>. Además, participé en el simposio internacional <strong>"El Drama de la Forma"</strong>, compartiendo escenario con 15 especialistas en artes visuales a nivel mundial.</p>
+                </div>
+
+                <div class="hito-card">
+                    <div class="hito-year">2015 · Hito Internacional</div>
+                    <h4>Museo Descubre — Exposición en paralelo a Leonardo da Vinci</h4>
+                    <p>Presentación de mi exposición individual de fotografía <strong>"Etnias"</strong> en el principal museo de ciencia y tecnología de Aguascalientes. La muestra coincidió con la exposición <em>"Vida y Obra de Leonardo da Vinci"</em>, que trajo desde Milán 64 inventos y 17 códices, atrayendo a más de 13,000 visitantes.</p>
+                </div>
+
+                <ul class="expo-list">
+                    <li>
+                        <div class="expo-year">2017</div>
+                        <div class="expo-details">
+                            <h4>Ángeles del Inconsciente</h4>
+                            <p>Exposición individual. Centro Cultural El Llano, Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2017</div>
+                        <div class="expo-details">
+                            <h4>Vorágine — Dioses de la Pareidolia</h4>
+                            <p>Exposición colectiva. Galería de la Ciudad, Casa de la Cultura Víctor Sandoval, Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2017</div>
+                        <div class="expo-details">
+                            <h4>Museo Espacio</h4>
+                            <p>Participación en exposición colectiva de cartel. Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2015</div>
+                        <div class="expo-details">
+                            <h4>Etnias</h4>
+                            <p>Exposición individual de fotografía. Casa de la Cultura en Pabellón de Arteaga y Escuela de Danza George Berard, Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2015</div>
+                        <div class="expo-details">
+                            <h4>La Ilegalidad de la Ilegalidad</h4>
+                            <p>Instalación. Bar Umma Gumma, Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2015</div>
+                        <div class="expo-details">
+                            <h4>Cinco Realidades Contemporáneas</h4>
+                            <p>Exposición colectiva. Galería de la Universidad de las Artes, Aguascalientes.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="expo-year">2014</div>
+                        <div class="expo-details">
+                            <h4>El Nacimiento</h4>
+                            <p>Escultura. Dame Lata Con Tu Arte 2013, Aguascalientes.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMACIÓN + PRENSA -->
+    <section id="formacion">
+        <h2 class="section-title" id="title-formacion">Formación y Prensa</h2>
+        <div class="audio-controls">
+            <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-formacion', 'title-formacion', this)">🎤 Escuchar esta sección</button>
+        </div>
+        <div id="sec-formacion">
+            <div class="two-col">
+                <div class="info-card">
+                    <h4>Formación Académica</h4>
+                    <p><strong>Licenciatura en Artes Visuales</strong><br>
+                    <span class="sub">Universidad de las Artes de Aguascalientes · 2012-2019</span></p>
+                    <p style="margin-top: 1rem;"><strong>Talleres y cursos destacados</strong></p>
+                    <p class="sub">Bio-electrónica en el Arte (Gilberto Esparza) · Lasergrafía (Luis Ricaurte) · Carpeta Artística (Miguel Rodríguez Sepúlveda) · Video para Llevar (Fernando Llanos) · Promotoría Cultural (Víctor M. Solís Medina)</p>
+                    <p style="margin-top: 1rem;"><strong>Formación complementaria</strong></p>
+                    <p class="sub">Bootcamp Fullstack Developer (Funval / Mentors International) · E-commerce y Marketing Digital · Elementor Avanzado</p>
+                </div>
+                <div class="info-card">
+                    <h4>Prensa</h4>
+                    <p><em>"Crea Juan Carlos Pérez obra de arte para hablar con el inconsciente"</em></p>
+                    <p class="sub">— Jorge Luis Heredia, 30 de septiembre de 2017</p>
+                    <p style="margin-top: 1rem;">"Su actual trabajo de investigación pictórica, propone una técnica diferente de observación de la obra plástica de su autoría. Para poder hacer una reflexión mediante un método nuevo que lleva el nombre de El Método Celidiano..."</p>
+                    <p style="margin-top: 1rem;"><a href="http://findesemanaags.blogspot.com/2017/09/crea-juan-carlos-perez-obra-de-arte.html" target="_blank" style="color: var(--accent); text-decoration: underline;">Leer entrevista completa →</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TALLERES -->
+    <section id="talleres" style="background-color: #0c0c0c; max-width: 100%;">
+        <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" id="title-talleres">Talleres Disponibles</h2>
+            <div class="audio-controls">
+                <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-talleres', 'title-talleres', this)">🎤 Escuchar esta sección</button>
+            </div>
+            <div id="sec-talleres">
+                <div class="taller-item">
+                    <h4>El Espejo Vacío: Pintura y Pareidolia</h4>
+                    <p>Iniciación al caos controlado y a la proyección del inconsciente a través de la mancha. Para público general y jóvenes.</p>
+                </div>
+                <div class="taller-item">
+                    <h4>El Portafolio Vivo: Tu Arte en la Web</h4>
+                    <p>Taller para artistas sobre cómo crear y publicar un portafolio digital profesional con HTML, CSS y Vercel.</p>
+                </div>
+                <div class="taller-item">
+                    <h4>La Magia de la Caja Oscura: Fotografía Estenopeica</h4>
+                    <p>Taller lúdico y familiar de construcción de cámaras estenopeicas con materiales reciclados y revelado.</p>
+                </div>
+                <div class="taller-item">
+                    <h4>Neuromúsica y Pinceladas Theta</h4>
+                    <p>Taller sensorial que combina pintura con paisajes sonoros neuroacústicos (frecuencias Theta y Solfeggio).</p>
+                </div>
+                <p style="text-align: center; color: var(--text-muted); margin-top: 2rem; font-size: 0.9rem;">
+                    Los talleres pueden adaptarse a públicos de todas las edades y a las necesidades del espacio o institución que los solicite.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2 class="section-title" id="title-contacto">Contacto</h2>
+        <div class="audio-controls">
+            <button class="btn-audio" data-text="Escuchar esta sección" onclick="toggleRead('sec-contacto', 'title-contacto', this)">🎤 Escuchar esta sección</button>
+        </div>
+        <div id="sec-contacto">
+            <p class="fenix-text" style="text-align: center; margin-bottom: 2rem;">
+                ¿Tienes un proyecto, una exposición o una colaboración en mente?<br>
+                Estoy disponible para dialogar.
+            </p>
+            <div class="contact-grid">
+                <a href="https://wa.me/524464044521" target="_blank" class="contact-item">
+                    <div class="icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <p>+52 446 404 45 21</p>
+                </a>
+                <a href="mailto:celides10@gmail.com" class="contact-item">
+                    <div class="icon">✉️</div>
+                    <h4>Correo</h4>
+                    <p>celides10@gmail.com</p>
+                </a>
+                <a href="https://metapareidolia-web.vercel.app/" target="_blank" class="contact-item">
+                    <div class="icon">🎨</div>
+                    <h4>Galería Virtual</h4>
+                    <p>Ver catálogo completo</p>
+                </a>
+                <a href="https://www.behance.net/JuanCarlosPerezMtz" target="_blank" class="contact-item">
+                    <div class="icon">🖼️</div>
+                    <h4>Behance</h4>
+                    <p>Portafolio visual</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="quote">"No es la obra la que te mira: es tu inconsciente el que aparece."</p>
+        <p>© 2026 Juan Carlos Pérez Martínez · Querétaro, México</p>
+        <p style="margin-top: 0.5rem;">Artista Visual · Creador de la Metapareidolia Pictórica</p>
+        <div class="credits">
+            <p>Diseño y desarrollo: <strong>Stack Labs</strong> · Juan Carlos Pérez Martínez</p>
+        </div>
+    </footer>
+
+    <script>
+        // EFECTO SCROLL
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach((section) => { observer.observe(section); });
+        });
+
+        // SÍNTESIS DE VOZ
+        let currentBtn = null;
+        function toggleRead(contentId, titleId, btn) {
+            const synth = window.speechSynthesis;
+            if (synth.speaking) {
+                synth.cancel();
+                if (currentBtn) {
+                    currentBtn.classList.remove('playing');
+                    currentBtn.innerHTML = '🎤 ' + currentBtn.getAttribute('data-text');
+                }
+                if (currentBtn === btn) { currentBtn = null; return; }
+            }
+            let textToRead = "";
+            const titleElement = document.getElementById(titleId);
+            if (titleElement) { textToRead += titleElement.innerText + ". "; }
+            const contentElement = document.getElementById(contentId);
+            if (contentElement) { textToRead += contentElement.innerText; }
+            textToRead = textToRead.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}]/gu, '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+            if (textToRead === "") return;
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+            utterance.onstart = () => { currentBtn = btn; btn.classList.add('playing'); btn.innerHTML = '⏹ Detener'; };
+            utterance.onend = () => { btn.classList.remove('playing'); btn.innerHTML = '🎤 ' + btn.getAttribute('data-text'); currentBtn = null; };
+            utterance.onerror = () => { btn.classList.remove('playing'); btn.innerHTML = '🎤 ' + btn.getAttribute('data-text'); currentBtn = null; };
+            synth.speak(utterance);
+        }
+    </script>
+</body>
+</html>
